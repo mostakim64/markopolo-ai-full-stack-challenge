@@ -7,4 +7,4 @@ require (
 	github.com/gorilla/websocket v1.5.0
 )
 
-require github.com/sashabaranov/go-openai v1.41.2 // indirect
+require github.com/sashabaranov/go-openai v1.41.2
