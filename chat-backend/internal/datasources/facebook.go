@@ -1,6 +1,6 @@
 package datasources
 
-import "chat-backend-llm/pkg/models"
+import "chat-backend/pkg/models"
 
 func ConnectFacebookPage() models.DataSource {
 	return models.DataSource{Name: "Facebook Page", Status: "connected"}

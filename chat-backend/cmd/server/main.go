@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"chat-backend-llm/internal/api"
+	"chat-backend/internal/api"
 )
 
 func main() {

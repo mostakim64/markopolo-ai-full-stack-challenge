@@ -1,6 +1,6 @@
 package datasources
 
-import "chat-backend-llm/pkg/models"
+import "chat-backend/pkg/models"
 
 func ConnectShopify() models.DataSource {
 	// In a real system you'd do OAuth / API check here.

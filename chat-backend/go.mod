@@ -1,4 +1,4 @@
-module chat-backend-llm
+module chat-backend
 
 go 1.22
 

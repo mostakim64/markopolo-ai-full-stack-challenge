@@ -1,6 +1,6 @@
 package conversation
 
-import "chat-backend-llm/pkg/models"
+import "chat-backend/pkg/models"
 
 type Session struct {
 	ID          string

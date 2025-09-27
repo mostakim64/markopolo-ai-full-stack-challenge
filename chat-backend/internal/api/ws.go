@@ -10,11 +10,11 @@ import (
 
 	"github.com/gorilla/websocket"
 
-	"chat-backend-llm/internal/campaign"
-	"chat-backend-llm/internal/conversation"
-	"chat-backend-llm/internal/datasources"
-	"chat-backend-llm/internal/llm"
-	"chat-backend-llm/pkg/models"
+	"chat-backend/internal/campaign"
+	"chat-backend/internal/conversation"
+	"chat-backend/internal/datasources"
+	"chat-backend/internal/llm"
+	"chat-backend/pkg/models"
 )
 
 var upgrader = websocket.Upgrader{

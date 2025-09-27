@@ -5,7 +5,7 @@ import (
 
 	"github.com/google/uuid"
 
-	"chat-backend-llm/pkg/models"
+	"chat-backend/pkg/models"
 )
 
 func BuildCampaign(dataSources []models.DataSource, channels []string, intent string) models.Campaign {
