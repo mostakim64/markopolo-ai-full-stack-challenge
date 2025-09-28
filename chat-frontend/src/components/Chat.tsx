@@ -40,7 +40,7 @@ export const Chat: React.FC = () => {
         let payload: any = {};
         const lower = input.toLowerCase();
         if (lower.includes("hi")) {
-            payload = {action: "hi", msg:""};
+            payload = {action: "hi"};
         }else if (lower.includes("connect shopify")) {
             payload = {action: "connect", source: "Shopify"};
         } else if (lower.includes("connect gtm")) {

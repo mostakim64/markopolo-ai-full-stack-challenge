@@ -5,8 +5,8 @@
 
 ### WebSocket API
 - Connect to `ws://localhost:8080/ws`
-- Send a message (e.g. `{ "query": "Show me recent sales from Shopify" }`)
-- Receive LLM-enhanced responses + campaign JSON suggestions
+- Send a message (e.g. `{action: "hi"}`)
+- Receive LLM-enhanced responses + campaign create help suggestions
 
 
 ### Example Campaign JSON
