@@ -5,7 +5,7 @@ type Message = {
     text: string;
 };
 
-const WS_URL = "ws://localhost:8086/ws";
+const WS_URL = "ws://localhost:8080/ws";
 
 export const Chat: React.FC = () => {
     const [messages, setMessages] = useState<Message[]>([]);

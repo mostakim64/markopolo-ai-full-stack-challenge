@@ -5,7 +5,7 @@
 
 ### WebSocket API
 - Connect to `ws://localhost:8080/ws`
-- Send a message (e.g. `{action: "hi"}`)
+- Send a message (e.g. `{action: "hi"} OR {action: "help"}`)
 - Receive LLM-enhanced responses + campaign create help suggestions
 
 
