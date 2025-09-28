@@ -65,6 +65,12 @@ func ChatWSHandler(w http.ResponseWriter, r *http.Request) {
 		action := strings.ToLower(actionRaw.(string))
 
 		switch action {
+		case "hi":
+			msg := map[string]interface{}{
+				"msg": "hi, please type help to get available command",
+			}
+			conn.WriteJSON(msg)
+
 		case "connect":
 			source := payload["source"].(string)
 			var ds models.DataSource
@@ -91,10 +97,22 @@ func ChatWSHandler(w http.ResponseWriter, r *http.Request) {
 		case "create_campaign":
 			intent := payload["intent"].(string)
 			session.Intent = intent
-			camp := campaign.BuildCampaign(session.DataSources, session.Channels, intent)
-			// send campaign JSON back
-			conn.WriteJSON(camp)
+			if len(session.DataSources) == 0 {
+				conn.WriteJSON(map[string]string{
+					"msg": "you need to connect at least one data source",
+				})
+			} else if len(session.Channels) == 0 {
+				conn.WriteJSON(map[string]string{
+					"msg": "you need to set the channels",
+				})
+			} else {
+				camp := campaign.BuildCampaign(session.DataSources, session.Channels, intent)
+				conn.WriteJSON(camp)
+			}
 
+		case "help":
+			helpTxt := getHelpText()
+			conn.WriteJSON(helpTxt)
 		case "ask":
 			// 'ask' sends user query to LLM; supports streaming if llmClient available
 			query := payload["query"].(string)
@@ -125,5 +143,15 @@ func ChatWSHandler(w http.ResponseWriter, r *http.Request) {
 		default:
 			conn.WriteJSON(map[string]string{"error": "unknown_action"})
 		}
+	}
+}
+func getHelpText() map[string]interface{} {
+	return map[string]interface{}{
+		"To Connect Shopify":  "connect shopify",
+		"To Connect GTM":      "connect gtm",
+		"To Connect Facebook": "connect facebook",
+		"To set channel":      "set channel",
+		"To create campaign":  "create campaign",
+		"msg":                 "Here is the available command",
 	}
 }
