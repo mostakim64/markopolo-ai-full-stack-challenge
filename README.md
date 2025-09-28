@@ -1,4 +1,4 @@
-# Chat Platform with LLM Integration
+# Markopolo ai full stack challenge
 ### Environment Variables
 - `OPENAI_API_KEY` → Your OpenAI API key
 
